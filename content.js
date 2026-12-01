@@ -21,7 +21,7 @@ window.CONTENT = {
       title: { en: "Bard Chamber House, Gongju", ko: "바드 챔버하우스, 공주" },
       desc: { en: "Minchan Kim Trio live in Gongju. 5 PM.", ko: "김민찬 트리오 공주 공연. 오후 5시." },
       chips: [{ en: "Gongju", ko: "공주" }, { en: "Trio", ko: "트리오" }],
-      link: "https://www.instagram.com/minchan_jazz/", linkLabel: { en: "Details", ko: "자세히" }, ghost: true
+      link: "https://naver.me/IMZfe8en", linkLabel: { en: "Details", ko: "자세히" }, ghost: true
     }
   ],
 
