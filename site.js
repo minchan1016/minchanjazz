@@ -31,11 +31,32 @@
 
   /* ---------- renderers (content.js) ---------- */
   var PLAY = '<span class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>';
+  /* Upcoming shows: a show stays listed until the end of its day (Seoul time); sorted by date. */
+  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  function showEnd(s) { return s.date ? new Date(s.date + 'T23:59:59+09:00').getTime() : Infinity; }
+  function upcomingShows() {
+    var now = Date.now();
+    return (C.shows || []).filter(function (s) { return showEnd(s) >= now; })
+      .slice().sort(function (a, b) { return showEnd(a) - showEnd(b); });
+  }
+  function fmtDate(d) {
+    var p = d.split('-'), y = +p[0], m = +p[1], dd = +p[2];
+    return lang === 'ko' ? y + '년 ' + m + '월 ' + dd + '일' : dd + ' ' + MONTHS[m - 1] + ' ' + y;
+  }
+  function renderNext() {
+    var el = document.querySelector('[data-i="f4.v"]'); if (!el || !C.shows) return;
+    var n = upcomingShows()[0];
+    el.innerHTML = n ? esc(t(n.title)) + (n.date ? '<small>' + esc(fmtDate(n.date)) + '</small>' : '')
+                     : (lang === 'ko' ? '새 공연 곧 공개<small>인스타그램에서 먼저 알려드려요</small>' : 'New dates soon<small>Announced first on Instagram</small>');
+  }
   function renderShows() {
     var box = document.getElementById('showsList'); if (!box || !C.shows) return;
-    box.innerHTML = C.shows.map(function (s) {
+    var list = upcomingShows();
+    if (!list.length) { box.innerHTML = '<p class="lead">' + (lang === 'ko' ? '새 공연을 준비하고 있습니다. 곧 알려드릴게요.' : 'New dates are on the way. Check back soon.') + '</p>'; return; }
+    box.innerHTML = list.map(function (s, i) {
       var day = lang === 'ko' && s.dayKo ? s.dayKo : s.day;
-      var chips = (s.chips || []).map(function (c) { return '<span class="chip' + (c.hot ? ' hot' : '') + '">' + esc(t(c)) + '</span>'; }).join('');
+      var chipList = (i === 0 ? [{ en: 'Next show', ko: '다음 공연', hot: true }] : []).concat((s.chips || []).filter(function (c) { return !c.hot; }));
+      var chips = chipList.map(function (c) { return '<span class="chip' + (c.hot ? ' hot' : '') + '">' + esc(t(c)) + '</span>'; }).join('');
       var ext = s.link && s.link.charAt(0) !== '#';
       return '<div class="show"><div class="date">' + esc(day) + '<small>' + esc(t(s.when)) + '</small></div>' +
         '<div><h3>' + esc(t(s.title)) + '</h3><p>' + esc(t(s.desc)) + '</p><div class="pillrow">' + chips + '</div></div>' +
@@ -98,7 +119,7 @@
     document.querySelectorAll('a[data-ig]').forEach(function (a) { a.href = C.instagram; });
     document.querySelectorAll('[data-handle]').forEach(function (el) { el.textContent = C.handle; el.setAttribute('data-copy', C.handle); });
   }
-  function renderAll() { renderShows(); renderPast(); renderVideos(false); renderVideos(true); renderPress(); renderWorks(); renderPhotos(); renderPartners(); renderContacts(); bindPlaceholders(); }
+  function renderAll() { renderShows(); renderNext(); renderPast(); renderVideos(false); renderVideos(true); renderPress(); renderWorks(); renderPhotos(); renderPartners(); renderContacts(); bindPlaceholders(); }
 
   function setLang(l, persist) {
     lang = l === 'ko' ? 'ko' : 'en';

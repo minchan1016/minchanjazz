@@ -1,6 +1,7 @@
 /* minchanjazz.com — content that changes often.
    Every text field has an English (en) and a Korean (ko) version. Keep both in sync.
-   To add a show: copy one object in `shows`, change the fields, done.
+   To add a show: copy one object in `shows`, change the fields (including `date`, YYYY-MM-DD), done.
+   Shows are sorted by `date`; past dates hide themselves, and the nearest one becomes "Next show" and fills the homepage Next up box.
    To add a video: copy one object in `videos`; set featured: true on the three that should show on the homepage. */
 window.CONTENT = {
   email: "minchan1016@gmail.com",
@@ -10,14 +11,14 @@ window.CONTENT = {
 
   shows: [
     {
-      day: "12", when: { en: "Dec 2026", ko: "2026년 12월" },
+      date: "2026-12-12", day: "12", when: { en: "Dec 2026", ko: "2026년 12월" },
       title: { en: "Sound Dog Jazz Club, Seoul", ko: "Sound Dog Jazz Club, 서울" },
       desc: { en: "Minchan Kim Trio live in Seoul. 8 PM.", ko: "김민찬 트리오 서울 공연. 오후 8시." },
-      chips: [{ en: "Next show", ko: "다음 공연", hot: true }, { en: "Seoul", ko: "서울" }, { en: "Trio", ko: "트리오" }],
+      chips: [{ en: "Seoul", ko: "서울" }, { en: "Trio", ko: "트리오" }],
       link: "https://www.instagram.com/minchan_jazz/", linkLabel: { en: "Details", ko: "자세히" }, ghost: true
     },
     {
-      day: "26", when: { en: "Dec 2026", ko: "2026년 12월" },
+      date: "2026-12-26", day: "26", when: { en: "Dec 2026", ko: "2026년 12월" },
       title: { en: "Bard Chamber House, Gongju", ko: "바드 챔버하우스, 공주" },
       desc: { en: "Minchan Kim Trio live in Gongju. 5 PM.", ko: "김민찬 트리오 공주 공연. 오후 5시." },
       chips: [{ en: "Gongju", ko: "공주" }, { en: "Trio", ko: "트리오" }],
