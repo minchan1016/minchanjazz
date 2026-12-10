@@ -390,3 +390,10 @@ body.ko .crumb { letter-spacing: .04em; }
 #profile .dlrow .btn { justify-content: center; text-align: center; padding-left: 12px; padding-right: 12px; }
 #profile .biotools { margin-top: 22px; display: grid; gap: 10px; }
 #profile .biobtns { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* Mobile: buttons sit above the long intro so "Ask about lessons" is on the first screen */
+@media (max-width: 760px) {
+  .hero .wrap > div:first-child { display: flex; flex-direction: column; }
+  .hero .cta { order: 1; margin-top: 22px; }
+  .hero .lede { order: 2; }
+}
