@@ -80,15 +80,15 @@ window.CONTENT = {
 
   /* Photos for the press page. credit = photographer, when known. */
   photos: [
-    { src: "img/portrait-smile.jpg", alt: "Minchan Kim, portrait", credit: "" },
-    { src: "img/portrait-ride.jpg", alt: "Minchan Kim holding a ride cymbal", credit: "" },
-    { src: "img/portrait-snare.jpg", alt: "Minchan Kim with a snare drum", credit: "" },
+    { src: "img/portrait-smile.jpg", alt: "Minchan Kim, portrait", credit: "Garam" },
+    { src: "img/portrait-ride.jpg", alt: "Minchan Kim holding a ride cymbal", credit: "Garam" },
+    { src: "img/portrait-snare.jpg", alt: "Minchan Kim with a snare drum", credit: "Garam" },
     { src: "img/profile-standing.jpg", alt: "Minchan Kim in profile, snare in hand", credit: "Steven Gargadennec" },
     { src: "img/live-color.jpg", alt: "Minchan Kim live, blue stage", credit: "Ph. Polo", wide: true },
     { src: "img/live-bw-carreau.jpg", alt: "Minchan Kim live, black and white", credit: "Jean-François Carreau" },
-    { src: "img/live-bw-kit.jpg", alt: "Minchan Kim at the kit", credit: "", wide: true },
+    { src: "img/live-bw-kit.jpg", alt: "Minchan Kim at the kit", credit: "Adam Z", wide: true },
     { src: "img/live-bw-1.jpg", alt: "Minchan Kim live, stick raised", credit: "", wide: true },
-    { src: "img/cymbal-hands.jpg", alt: "Hands on a cymbal", credit: "" }
+    { src: "img/cymbal-hands.jpg", alt: "Hands on a cymbal", credit: "Garam" }
   ],
 
   /* Partners & endorsements. status: "endorsed" | "using" | "recommend". link/code are optional (affiliate or special links go here). */
