@@ -9,6 +9,21 @@ window.CONTENT = {
   instagram: "https://www.instagram.com/minchan_jazz/",
   handle: "@minchan_jazz",
 
+  /* Lesson reviews for lessons.html ("학생들의 말"). Korean only. Shown when there is at least one (max 5).
+     Only reviews whose writer ticked the publish box. Never add the contact field. Do not reword: only cut, marking cuts with "…".
+     A review can be one quote (text) or a before/after pair (before, after). `full` = the whole answers, word for word, shown when the reader taps "전체 후기 보기".
+     Example: { name: "김민준", role: "드러머", text: "..." } */
+  reviews: [
+    { name: "주현우", role: "드러머, 서울예술대학교 실용음악과 3학년",
+      before: "항상 음악이 아닌 드럼만 치는 것 같은 느낌이 들고 … 연주에 대한 확신이 전혀 없었습니다",
+      after: "레슨 후에 어느 순간 제 연주에 확신이 생기고 소리에 대한 기준이 생겼습니다",
+      full: [
+        { q: "처음 레슨을 찾아왔을 때 무엇을 기대했나요? 그때 어떤 고민이 있었나요?", a: "항상 음악이 아닌 드럼만 치는 것 같은 느낌이 들고 테크닉과 릭 위주로만 음악을 접근하는 것 같고 연주에 대한 확신이 전혀 없었습니다 제 소리를 제대로 듣지 못하고 랭귀지에만 포커스가 맞춰져 있었습니다. 선생님께 음악을 배우길 기대하고 찾아 갔습니다" },
+        { q: "레슨 뒤에 무엇이 달라졌나요?", a: "레슨 후에 어느 순간 제 연주에 확신이 생기고 소리에 대한 기준이 생겼습니다 좋은 소리를 만드는 법을 배우고 소리를 듣는 법을 배우니 제가 의식하지 않아도 연주할 때 소리가 바뀌고 기준점이 생기고 연주가 자연스럽게 바뀌는 것을 경험했습니다. 다른 연주자와 호흡하는 법 , 음악을 만드는 법을 넘어 사람들과 소통하는 법 뮤지션으로 살아가는 법까지 배우고 있습니다." },
+        { q: "어떤 사람에게 이 레슨을 권하고 싶나요?", a: "음악을 정말 제대로 공부해보고 싶고 음악 안에 있는 것을 느끼고 싶으신 분 자신의 연주에 확신이 없으신 분 앞으로 어떻게 나아가야할지 막막하신 분들에게 레슨을 권하고 싶습니다." }
+      ] }
+  ],
+
   shows: [
     {
       date: "2026-12-12", day: "12", when: { en: "Dec 2026", ko: "2026년 12월" },
