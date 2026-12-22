@@ -80,6 +80,17 @@ body:not(.ko) .book h2 { line-height: .98; }
   .sharebtn { width: 100%; justify-content: center; }
   .direct .k { width: 82px; }
 }
+/* 두 레슨 구분: 선택 카드와 번호 이름표 */
+#who .head .eyebrow, #ensemble .head .eyebrow { font-size: clamp(28px, 4.4vw, 40px); font-weight: 900; letter-spacing: 0; margin-bottom: 14px; color: #2F7A47; }
+#who .head .eyebrow .stick, #ensemble .head .eyebrow .stick { display: none; }
+.pick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 28px; max-width: 760px; }
+.pick a { display: grid; gap: 6px; border: 2px solid var(--line); border-radius: 8px; padding: 18px; text-decoration: none; color: var(--ink); }
+.pick a:hover, .pick a:focus-visible { border-color: var(--lime); }
+.pick .n { font-size: 14px; font-weight: 900; color: #2F7A47; }
+.pick b { font-size: 21px; }
+.pick span:last-child { font-size: 14px; color: var(--ink-2); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(#who .head .eyebrow, #ensemble .head .eyebrow, .pick .n) { color: var(--lime); } }
+@media (max-width: 480px) { .pick { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -115,10 +126,14 @@ body:not(.ko) .book h2 { line-height: .98; }
     <!-- 블록 1 · 첫 화면 -->
     <section class="lhero">
       <div class="wrap">
-        <p class="eyebrow rise b1"><svg class="stick"><use href="#stick"/></svg><span>재즈 드럼 레슨</span></p>
+        <p class="eyebrow rise b1"><svg class="stick"><use href="#stick"/></svg><span>레슨</span></p>
         <h1 class="display rise b2" style="margin-top:14px">비법은 없습니다.<br>매일 정시에 열고,<br>좋은 재료를 씁니다.</h1>
         <p class="sub rise b3">지난 30년간 쌓아온 드럼 노하우, 그리고 서울, 뉴욕, 유럽 등 전 세계 무대에서 지켜온 방식과 경험을 그대로 가르칩니다.</p>
         <p class="few rise b3"><b aria-hidden="true"></b>한 번에 적은 수의 학생만 받습니다.</p>
+        <div class="pick rise b3">
+          <a href="#who"><span class="n">01</span><b>재즈 드럼 레슨</b><span>드러머를 위한 1:1 레슨 ↓</span></a>
+          <a href="#ensemble"><span class="n">02</span><b>앙상블 레슨</b><span>팀을 위한 합주 레슨 ↓</span></a>
+        </div>
         <div class="cta rise b4"><a class="btn lime big" href="#book">첫 통화 예약하기</a></div>
       </div>
     </section>
@@ -127,7 +142,7 @@ body:not(.ko) .book h2 { line-height: .98; }
     <section class="block" id="who">
       <div class="wrap">
         <div class="head">
-          <p class="eyebrow"><svg class="stick"><use href="#stick"/></svg><span>누구와</span></p>
+          <p class="eyebrow"><svg class="stick"><use href="#stick"/></svg><span>01&ensp;재즈 드럼 레슨</span></p>
           <h2 class="display">이런 분을 받습니다.</h2>
         </div>
         <div class="who">
@@ -158,7 +173,7 @@ body:not(.ko) .book h2 { line-height: .98; }
     <section class="block" id="ensemble">
       <div class="wrap">
         <div class="head">
-          <p class="eyebrow"><svg class="stick"><use href="#stick"/></svg><span>앙상블 레슨</span></p>
+          <p class="eyebrow"><svg class="stick"><use href="#stick"/></svg><span>02&ensp;앙상블 레슨</span></p>
           <h2 class="display">팀으로 오세요.</h2>
           <p>곡도 외웠고 체인지도 틀리지 않는데, 같이 치면 음악이 되지 않을 때가 있습니다. 곡을 익히고 체인지를 치는 것 위에 더 중요한 것들이 있기 때문입니다. 그걸 팀과 함께 짚어 드립니다.</p>
         </div>
