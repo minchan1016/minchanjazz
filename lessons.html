@@ -33,12 +33,14 @@ body:not(.ko) .lhero h1 { line-height: .98; }
 .teach { max-width: 760px; border-top: 1px solid var(--line); }
 .teach .pr h3 { font-size: 19px; line-height: 1.45; }
 .voices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.voice { margin: 0; background: var(--paper-2); border-radius: 6px; padding: 24px; display: grid; gap: 14px; align-content: start; }
+.voice { margin: 0; background: var(--paper-2); border-radius: 6px; padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+.voice .who2 { margin-top: auto; padding-top: 6px; }
 .voice .qm { font-family: var(--font-display); font-size: 44px; line-height: .6; color: var(--orange); }
 .voice p { font-size: 16px; white-space: pre-line; }
 .voice .who2 { font-size: 14px; color: var(--muted); } .voice .who2 b { color: var(--ink); font-weight: 800; }
 .voices.n1 { grid-template-columns: minmax(0, 820px); }
 .voices.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.voices.n3 .is { font-size: clamp(18px, 1.9vw, 21px); }
 .voice .ba { display: grid; gap: 6px; }
 .voice .lbl { font-size: 12px; font-weight: 800; letter-spacing: .08em; color: var(--muted); }
 .voice .lbl.now { color: #2F7A47; }
@@ -52,7 +54,7 @@ body:not(.ko) .lhero h1 { line-height: .98; }
 .voice .full summary::after { content: "+"; font-size: 18px; line-height: 1; color: var(--orange); }
 .voice .full[open] summary::after { content: "−"; }
 .voice .full .fq { margin-top: 18px; font-size: 13px; font-weight: 800; color: var(--muted); }
-.voice .full .fa { margin-top: 6px; font-size: 15.5px; color: var(--ink-2); line-height: 1.7; }
+.voice .full .fa { margin-top: 6px; font-size: 15.5px; color: var(--ink-2); line-height: 1.7; white-space: pre-line; }
 .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .step { border: 1.5px solid var(--line); border-radius: 6px; padding: 24px; display: grid; gap: 10px; align-content: start; }
 .step .n { font-family: var(--font-display); font-size: 40px; line-height: .9; }
