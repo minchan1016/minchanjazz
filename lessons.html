@@ -169,6 +169,17 @@ body:not(.ko) .book h2 { line-height: .98; }
       </div>
     </section>
 
+    <!-- 드럼 레슨 후기 (content.js의 reviews가 하나라도 있으면 보임) -->
+    <section class="block" id="voices" hidden>
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow"><svg class="stick"><use href="#stick"/></svg><span>드럼 레슨 후기</span></p>
+          <h2 class="display">학생들의 말.</h2>
+        </div>
+        <div class="voices" id="voiceList"></div>
+      </div>
+    </section>
+
     <!-- 블록 3-2 · 앙상블 레슨 -->
     <section class="block" id="ensemble">
       <div class="wrap">
@@ -187,19 +198,12 @@ body:not(.ko) .book h2 { line-height: .98; }
           <div class="pr"><div class="n" style="color:var(--sky)">B</div><div><h3>곡을 이해하는 법</h3><p>코드, 멜로디, 리듬이라는 형식적인 지식에서 벗어나, 재즈 곡을 어떻게 해석하고 연주하는지부터 이해합니다.</p></div></div>
           <div class="pr"><div class="n" style="color:var(--mustard)">C</div><div><h3>함께 연주하는 법</h3><p>"서로 들어야 한다"고 배웠다면, 과연 어떻게 들어야 할까요? 각 악기의 역할 안에서 듣는 방식에는 어떤 것들이 있는지 연습하고 발전시킵니다.</p></div></div>
         </div>
+        <div id="ensVoices" hidden style="margin-top:clamp(28px,4vw,44px)">
+          <p class="eyebrow"><svg class="stick"><use href="#stick"/></svg><span>앙상블 레슨 후기</span></p>
+          <div class="voices" id="ensVoiceList" style="margin-top:14px"></div>
+        </div>
         <p class="note">팀에서 한 분이 첫 통화를 예약해 주세요. 팀 이야기를 듣고 언제, 어떻게 할지 함께 정합니다.</p>
         <div class="cta" style="margin-top:20px"><a class="btn solid big" href="#book">팀으로 첫 통화 예약하기</a></div>
-      </div>
-    </section>
-
-    <!-- 블록 4 · 학생들의 말 (content.js의 reviews가 하나라도 있으면 보임) -->
-    <section class="block" id="voices" hidden>
-      <div class="wrap">
-        <div class="head">
-          <p class="eyebrow"><svg class="stick"><use href="#stick"/></svg><span>후기</span></p>
-          <h2 class="display">학생들의 말.</h2>
-        </div>
-        <div class="voices" id="voiceList"></div>
       </div>
     </section>
 
@@ -283,10 +287,11 @@ window.KO = {
 <script>
 /* 학생들의 말: content.js → reviews 가 3개 이상이면 블록 4가 보입니다 (최대 5개). */
 (function () {
-  var list = ((window.CONTENT && window.CONTENT.reviews) || []).slice(0, 5);
+  function render(key, boxId, wrapId) {
+  var list = ((window.CONTENT && window.CONTENT[key]) || []).slice(0, 5);
   if (!list.length) return;
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
-  var box = document.getElementById('voiceList');
+  var box = document.getElementById(boxId);
   box.classList.add('n' + Math.min(list.length, 3));
   box.innerHTML = list.map(function (r) {
     var body = r.before && r.after
@@ -298,7 +303,10 @@ window.KO = {
     return '<figure class="voice">' + body +
       '<figcaption class="who2"><b>' + esc(r.name) + '</b>' + (r.role ? ' · ' + esc(r.role) : '') + '</figcaption>' + full + '</figure>';
   }).join('');
-  document.getElementById('voices').hidden = false;
+  document.getElementById(wrapId).hidden = false;
+  }
+  render('reviews', 'voiceList', 'voices');
+  render('ensembleReviews', 'ensVoiceList', 'ensVoices');
 })();
 /* 이 페이지 링크 복사 */
 (function () {
